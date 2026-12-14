@@ -1,17 +1,24 @@
-// One-line entry for the make.fun bounty below.
-// Written to /output/entry.txt for the judge.
+// Force-push entry: a Friday plot twist, with apologies.
+// Running it records the excuse in entry.txt.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const line = "I force-pushed main on Friday to give everyone's weekend a plot twist; you're welcome, and also I'm so sorry.";
+const FRIDAY_EXCUSE =
+  "I force-pushed main on Friday to give everyone's weekend a plot twist; you're welcome, and also I'm so sorry.";
 
-if (line.length < 1 || line.length > 200) {
-  console.error(`entry line is ${line.length} characters`);
-  process.exit(1);
+function checkExcuse(text: string): void {
+  if (text.length < 1 || text.length > 160) {
+    throw new Error(`force-push excuse must be 1-160 chars, got ${text.length}`);
+  }
 }
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, 'entry.txt'), line + '\n');
-console.log(line);
+checkExcuse(FRIDAY_EXCUSE);
+
+const deployDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(deployDir, { recursive: true });
+const targetFile = join(deployDir, "entry.txt");
+writeFileSync(targetFile, FRIDAY_EXCUSE + "\n", "utf8");
+console.log(`force-push excuse shipped (${FRIDAY_EXCUSE.length} chars)`);
+// Print the apology itself; no force-push needed for that.
+console.log(FRIDAY_EXCUSE);
